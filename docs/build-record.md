@@ -11,3 +11,5 @@ Only local compute and open-source packages were used. No AWS cloud calls, custo
 The checkpoint includes actual test output, seeded evaluation and dependency checks. Browser visual verification remains blocked as recorded in the submission checklist. GitHub is not authenticated in this worker; public repository, video upload and entry submission remain pending. The local commit identity is Codex for truthful AI implementation attribution, with Shubhaang as participant/project owner.
 
 Stop entry changes at the official deadline. The saved checkpoint is an artifact, not a continuing background builder.
+
+A server launched in one tool execution could not be reached from another execution or the remote browser. A real TCP roundtrip using a server and client in the same execution passed capture, export replay and refusal. That reproducible check is included in `tests/test_http.py`; it does not substitute for browser QA or establish that this temporary worker URL is accessible to the participant.

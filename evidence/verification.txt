@@ -61,3 +61,7 @@ All installed packages are compatible
 javascript syntax / exit 0
 
 
+
+Final suite including same-execution live TCP capture/replay/refusal at 2026-12-17T02:40:47.049333+00:00
+..................................                                       [100%]
+34 passed in 0.28s
