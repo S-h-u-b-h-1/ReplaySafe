@@ -1,0 +1,63 @@
+Verified at 2026-12-17T02:39:07.175674+00:00
+Python 3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]
+Platform Linux-6.18.64-x86_64-with-glibc2.41
+Clean environment recreated from requirements.txt.
+
+regression / exit 0
+.................................                                        [100%]
+33 passed in 0.54s
+
+
+
+demo / exit 0
+{"level":"INFO","location":"capture:109","message":"capture_complete","timestamp":"2026-12-17 02:39:08,275+0000","service":"replaysafe","event_count":3,"excluded_field_count":6,"bundle_bytes":473}
+WINTER RUSH / post-authentication synthetic incident
+buggy: 11 units, 3 dispatches
+fixed: 7 units, 2 dispatches
+blanket: MISMATCH
+per-arrival: MISMATCH
+aliases: MATCH
+Sanitised bundle written; fresh-state replay matches reference.
+{"level":"INFO","location":"capture:95","message":"capture_refused","timestamp":"2026-12-17 02:39:08,276+0000","service":"replaysafe","reason_code":"required_field_removed"}
+CONTACT ROUTING / This contract needs contact, which the export policy removes. No bundle created.
+
+
+
+evaluation / exit 0
+{
+  "measured_at_utc": "2026-12-17T02:39:15.725406+00:00",
+  "cases": 300,
+  "seed": 20261217,
+  "reference_matches_independent_oracle": 300,
+  "export_replay_matches_oracle": 300,
+  "reports_without_seeded_private_markers": 300,
+  "required_contact_refusals": 300,
+  "transformation_incident_matches": {
+    "aliases": 300,
+    "blanket": 7,
+    "per-arrival": 21
+  },
+  "capture_ms": {
+    "median": 24.137,
+    "p95": 41.362
+  },
+  "bundle_bytes": {
+    "minimum": 437,
+    "median": 1572,
+    "maximum": 2631
+  },
+  "scope": "Synthetic sequential dispatch-v1 fixtures only. Equality checks both declared handlers and full ordered traces. Local timing includes all three transformations; no cloud/network calls. Not a production benchmark or proof for arbitrary handlers."
+}
+
+
+
+dependencies / exit 0
+
+Using Python 3.12.16 environment at: /workspace/scratch/5b63474c58b3/replaysafe-clean
+Checked 29 packages in 39ms
+All installed packages are compatible
+
+
+javascript syntax / exit 0
+
+

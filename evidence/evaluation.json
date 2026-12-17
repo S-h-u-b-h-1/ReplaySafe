@@ -1,0 +1,24 @@
+{
+  "measured_at_utc": "2026-12-17T02:39:15.725406+00:00",
+  "cases": 300,
+  "seed": 20261217,
+  "reference_matches_independent_oracle": 300,
+  "export_replay_matches_oracle": 300,
+  "reports_without_seeded_private_markers": 300,
+  "required_contact_refusals": 300,
+  "transformation_incident_matches": {
+    "aliases": 300,
+    "blanket": 7,
+    "per-arrival": 21
+  },
+  "capture_ms": {
+    "median": 24.137,
+    "p95": 41.362
+  },
+  "bundle_bytes": {
+    "minimum": 437,
+    "median": 1572,
+    "maximum": 2631
+  },
+  "scope": "Synthetic sequential dispatch-v1 fixtures only. Equality checks both declared handlers and full ordered traces. Local timing includes all three transformations; no cloud/network calls. Not a production benchmark or proof for arbitrary handlers."
+}

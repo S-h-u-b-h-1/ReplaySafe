@@ -1,0 +1,29 @@
+{
+  "payload": {
+    "version": "1.0",
+    "contract": "dispatch-v1",
+    "boundary": "synthetic-post-authentication",
+    "stock": 20,
+    "events": [
+      {
+        "units": 4,
+        "event_id": "event_1",
+        "parcel_id": "parcel_1",
+        "shelter_id": "shelter_1"
+      },
+      {
+        "units": 4,
+        "event_id": "event_1",
+        "parcel_id": "parcel_1",
+        "shelter_id": "shelter_1"
+      },
+      {
+        "units": 3,
+        "event_id": "event_2",
+        "parcel_id": "parcel_2",
+        "shelter_id": "shelter_1"
+      }
+    ]
+  },
+  "sha256": "28d1be47ad18465628c6e2c2c52e098f282a22743bb6383d6b927d325785b40c"
+}
