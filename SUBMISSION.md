@@ -14,6 +14,6 @@ The demo covers one sequential, post-authentication contract. Its JSON cannot ve
 
 [Open the winter dispatch desk](https://replaysafe-winter.vercel.app/) and press **Replay arrivals**. Switch to **Limited shelter stock** and reverse the order. Then select **Contact required** to see why an honest refusal matters.
 
-[Public repository](https://replaysafe-winter.vercel.app/git/replaysafe) · [Measured results](https://replaysafe-winter.vercel.app/evaluation.json) · [AWS Powertools](https://github.com/aws-powertools/powertools-lambda-python)
+[Watch the demo](https://www.youtube.com/watch?v=Ri1ILQgX5KE) · [GitHub](https://github.com/S-h-u-b-h-1/ReplaySafe) · [Measured results](https://replaysafe-winter.vercel.app/evaluation.json) · [AWS Powertools](https://github.com/aws-powertools/powertools-lambda-python)
 
 Solo project by Shubhaang Kataruka for AWS Winter Hacks 2026. The demo uses synthetic data and the AWS open-source Python library. No AWS cloud deployment or partnership with a relief agency is claimed.
