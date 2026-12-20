@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReplaySafe — Winter dispatch desk</title>
+<meta name="description" content="Trace duplicate winter relief claims, compare masking methods and export a reproducible regression case.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#126149"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M20 6V34 M8 13L32 27 M8 27L32 13 M16 9L20 13L24 9 M16 31L20 27L24 31 M9 18L14 17L13 12 M27 28L26 23L31 22 M9 22L14 23L13 28 M27 12L26 17L31 18"/></g></svg>ReplaySafe</a>
+<nav><a href="#evidence">AWS &amp; checks</a><a class="outline" href="/source/">Source code ↗</a></nav></div></header>
+<main class="wrap">
+<section class="intro"><div><p class="eyebrow">Winter relief &nbsp; / &nbsp; Dispatch desk</p><h1>One parcel. One dispatch.</h1>
+<p>Trace a duplicate blanket request and share a replay without shelter contacts.</p></div>
+<div class="stamp">SYNTHETIC INCIDENT<br><b>Post-authentication replay</b></div></section>
+<div role="status" id="loading">Checking the recorded AWS captures…</div>
+<div id="desk" hidden>
+<section class="controls"><label>Incident<select id="scenario"><option value="winter-rush">01 &nbsp; A repeated webhook</option><option value="two-claims">02 &nbsp; Two claims, one parcel</option><option value="scarce-stock">03 &nbsp; Limited shelter stock</option><option value="unsupported-contact">04 &nbsp; Contact required</option></select></label>
+<label>Starting stock<select id="stock"><option value="3">3 blankets</option><option value="5">5 blankets</option><option value="7">7 blankets</option><option value="20" selected>20 blankets</option></select></label>
+<button class="outline" id="reverse" aria-pressed="false">⇄ &nbsp; Reverse order</button>
+<button id="play">▶ &nbsp; Replay arrivals</button></section>
+<section id="refusal" hidden><p class="eyebrow">Export refused &nbsp; / &nbsp; contact-routing-v1</p><h2>Routing depends on a removed field.</h2><p>Contact determines the destination in this example contract. AWS masking would remove it. ReplaySafe stopped before export because the result could be misleading.</p><p class="mono">required_field_removed</p><button id="back">Return to the dispatch case</button></section>
+<section id="case">
+<div class="grid">
+<article class="ledger">
+<div class="title"><h2>Arrival log</h2><b id="phase" class="chip"></b></div>
+<p id="explain"></p>
+<div id="rows"></div>
+<p class="notice" id="action" aria-live="polite"></p>
+</article>
+<article class="result"><div class="title"><h2>Blankets dispatched</h2><span class="mini">UNITS</span></div>
+<div class="totals"><div><small>Faulty</small><b id="bad"></b></div><span>→</span><div><small>Corrected</small><b id="good"></b></div></div>
+<p id="stockline"></p><hr>
+<div class="title"><h3>Check the transformation</h3></div>
+<div id="comparisons"></div><p id="delta"></p>
+</article></div>
+<article class="handoff"><div><p class="eyebrow">Developer handoff</p><h2 id="packTitle">Verified replay bundle</h2><p id="summary"></p></div>
+<div class="actions"><button id="inspect" class="outline">Inspect JSON</button><button id="save">Export bundle ↓</button></div>
+<pre id="bundle" hidden></pre>
+</article>
+</section>
+<article class="import"><div><h2>Replay an exported file</h2><p>The file stays in this browser. It must match the approved schema and checksum.</p></div><label class="file">Choose JSON<input id="upload" type="file" accept=".json,application/json"></label><p id="loaded" role="status" hidden></p></article>
+<section id="evidence"><p class="eyebrow">Under the hood</p><h2>How much does masking change?</h2>
+<p>Each synthetic run starts from fresh stock. Both handlers must match the original decisions at every arrival. The figures below come from a separate Python checker and 300 seeded incidents.</p>
+<div id="bench"></div>
+<details open><summary>AWS Powertools for Lambda · Python</summary>
+<div class="columns"><div><p id="aws"></p><p>Only the supplied synthetic incidents are published. Your browser recalculates dispatches from the exported aliases and checks the results against the Python traces. You can run the complete capture locally from the source.</p></div>
+<pre>masked = MASK.erase(
+    data=wrapped,
+    fields=['private']
+)
+if masked['private'] != '*****':
+    raise InvalidIncident(
+        "AWS erasure failed. Export blocked."
+    )</pre></div></details>
+<details><summary>Scope and limitations</summary><p>Replay begins after authentication. Sanitised bytes cannot verify a signed webhook. Aliases preserve equality inside each namespace. Quantities and order remain visible. A checksum detects accidental edits but provides no proof of origin. Sequential examples do not test database races, production workloads or live delivery.</p></details>
+<p><a href="/evaluation.json">Measured results ↗</a> &nbsp; <a href="/source/">Reproduce from source ↗</a></p>
+</section></div>
+<footer>Shubhaang Kataruka &nbsp; / &nbsp; Winter Hacks 2026 <span>MIT &nbsp; · &nbsp; AI assistance disclosed in source</span></footer>
+</main></body></html>
