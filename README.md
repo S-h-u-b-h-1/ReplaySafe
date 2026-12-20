@@ -1,12 +1,16 @@
 # ReplaySafe · Winter dispatch desk
 
-ReplaySafe helps a developer on a winter relief team answer a simple question. Did the desk receive a new request for blankets, or did the same pickup arrive twice?
+A developer fixes a duplicate dispatch at a winter relief desk. Can another developer reproduce it without seeing shelter contacts?
 
-In the synthetic demo, a four-blanket request repeats before a separate request for three. The faulty handler sends eleven blankets. A fix sends seven. Masking every ID the same way makes the fix send only four, while replacing IDs on every arrival makes it send eleven.
+ReplaySafe turns a synthetic webhook incident into a shareable regression test. A request for four blankets arrives twice, followed by a different request for three. The faulty handler sends eleven. The fix sends seven. Give every parcel the same ID and the fix sends four. Give each arrival a new ID and it sends eleven.
 
-ReplaySafe keeps identity relationships and arrival order. AWS Powertools for Lambda runs locally in Python to erase contact data and headers and log counts. The tool compares each decision before export, replays both handlers from fresh stock, and refuses a contract that needs a removed field.
+AWS Powertools for Lambda runs in Python during capture. DataMasking erases private fields and Logger records counts. ReplaySafe preserves identity relationships and arrival order, checks both handlers at every step, and refuses export when a decision needs a removed contact.
 
-All 300 seeded synthetic replays matched a separate checker. This covers one sequential handler after authentication. The exported JSON cannot authenticate the original webhook. ChatGPT and Codex assisted with implementation, tests and the demo. The video uses Piper narration and the recorded local run.
+Across 300 seeded incidents, stable aliases matched all 300 original traces. The two simple transformations matched 7 and 21. An independent checker verified all 300 replays.
+
+The demo covers one sequential, post-authentication contract. Its JSON cannot verify the original signature. ChatGPT and Codex assisted with code, tests, writing and demo production. The video uses Piper narration and the working site.
+
+[Launch the demo](https://replaysafe-winter.vercel.app/) · [Browse the repository](https://replaysafe-winter.vercel.app/git/replaysafe) · [Evaluation JSON](https://replaysafe-winter.vercel.app/evaluation.json)
 
 ## Try it
 
@@ -19,6 +23,8 @@ Export a JSON case, then choose that file to replay it locally in the browser. T
 Use Python 3.12, Git and an internet connection to install the pinned AWS library.
 
 ```sh
+git clone https://replaysafe-winter.vercel.app/git/replaysafe ReplaySafe
+cd ReplaySafe
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -30,7 +36,7 @@ python build.py
 python -m http.server 8765 --bind 127.0.0.1 --directory dist
 ```
 
-Visit http://127.0.0.1:8765. The static build runs real AWS Powertools masking and structured logging in Python, checks both handlers and tests the baselines. Only the synthetic replay bundles, results and explicitly public source files are served. A browser-side implementation independently replays the sanitized records. The standard Python library and AWS open-source tools suffice. There are no live signing credentials, cloud services from AWS, real relief partners or customer records.
+Already downloaded the ZIP or cloned a Git bundle? Start inside the extracted repository at the virtual environment step. Visit http://127.0.0.1:8765. The static build runs real AWS Powertools masking and structured logging in Python, checks both handlers and tests the baselines. Only the synthetic replay bundles, results and explicitly public source files are served. A browser-side implementation independently replays the sanitized records. The standard Python library and AWS open-source tools suffice. There are no live signing credentials, cloud services from AWS, real relief partners or customer records.
 
 ## Evidence and limits
 
@@ -42,8 +48,8 @@ Quantities and grouping can still be identifying. SHA-256 can detect accidental 
 
 ## Provenance and credits
 
-Solo entry by Shubhaang Kataruka. Original local commits 4fb3e79 and 0c08f2d on 17 December 2026. This distribution is a separate release of the web edition developed on 20 December. Its generated source snapshot uses the publication clock and does not contain the earlier local Git history. Run git clone ./ReplaySafe.bundle ReplaySafe with the downloadable bundle. Rebuilding the static site generates a fresh release snapshot of the files in the build allowlist.
+Solo entry by Shubhaang Kataruka. Original local commits 4fb3e79 and 0c08f2d on 17 December 2026. This distribution is a separate release of the web edition developed on 20 December. Its generated source snapshot uses the publication clock and does not contain the earlier local Git history. Run git clone ./ReplaySafe.bundle ReplaySafe with the downloadable bundle. Rebuilding locally generates a fresh snapshot of the files in the allowlist. The public distribution preserves its first web commit using a pinned, verified Git bundle at publication. Neither Git bundle contains the original prototype history.
 
 Inspired by WeMakeDevs Winter Hacks and the winter Blanket Run prompt. Keploy and Speedscale already offer replay and redaction. The focus here is a small reproducible decision comparison with a refusal path. No general novelty or production safety claim is made.
 
-Original code is MIT licensed. [AWS Powertools for Lambda (Python)](https://github.com/aws-powertools/powertools-lambda-python) is MIT licensed. AI assistance included ChatGPT and Codex for implementation, testing, graphics and writing. The illustrated demo uses actual output from the earlier local Python version, narrated with Piper and the [LJ Speech voice](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD). Its graphics were rendered with Pillow and FFmpeg.
+Original code is MIT licensed. [AWS Powertools for Lambda (Python)](https://github.com/aws-powertools/powertools-lambda-python) is MIT licensed. AI assistance included ChatGPT and Codex for implementation, testing, graphics and writing. The demo combines browser captures of the deployed site with local Python results, narrated with Piper and the [LJ Speech voice](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD). Its graphics were rendered with Pillow and FFmpeg.

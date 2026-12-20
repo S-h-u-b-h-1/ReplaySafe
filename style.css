@@ -39,3 +39,22 @@ pre,code,.source{overflow-wrap:anywhere;white-space:pre-wrap}pre{font:14px/1.6 u
 summary{cursor:pointer;font-weight:650}details{border-top:1px solid var(--line);padding:16px 0}footer{color:var(--muted);padding:22px 0 30px;flex-wrap:wrap}.source{padding:50px 0;max-width:880px}.source p,.source pre,.source h2{margin-block:23px}.source li{margin:8px 0}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.stamp{display:none}.intro{padding:26px 0}.columns{grid-template-columns:1fr}.controls label{min-width:0}}
 @media(max-width:600px){.nav{height:64px}nav a:first-child{display:none}.brand{font-size:22px}.brand svg{width:31px}.wrap{width:93%}article,#refusal,#evidence{border-radius:14px;padding:19px}.intro p{font-size:14px}h1{font-size:39px}.controls{gap:10px}.controls label{grid-column:span 2}.controls button,.actions button,.outline{font-size:13px;padding:0 10px}.trace{font-size:11px}.arrival{gap:9px}.symbol{width:35px}.symbol i{width:34px}.action,.arrival strong{font-size:13px}.compare{font-size:13px}.num{display:none}#bench{grid-template-columns:1fr;gap:8px}.stat{display:flex;justify-content:space-between;align-items:center;padding:13px}.stat b{font-size:23px;margin:0}#evidence h2{font-size:26px}.totals b{font-size:52px}.title{gap:8px}h2{font-size:19px}}
+
+.repo{max-width:1160px;width:92%;margin:auto}
+.repo .clone{margin-bottom:20px}.repo .mono,.repo .mini{color:var(--muted);overflow-wrap:anywhere}
+.repo .title{flex-wrap:wrap}.repo .actions{gap:19px;font-size:14px;font-weight:bold}.repo .actions a{text-decoration:none}
+.repo pre{margin:15px 0;white-space:pre;overflow:auto;overflow-wrap:normal;max-height:520px;font-size:13px}
+.repo .clone pre{background:var(--ink);color:var(--mint);font-size:15px}
+.repo-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:20px}
+.repo-layout article{margin-bottom:20px}.repo-layout p{color:var(--muted);margin:12px 0}
+.repo-layout pre{max-width:100%}.repo-layout>*,.repo article{min-width:0}
+.repo .source-file{font-size:14px;padding:13px 0}.repo .title+details{margin-top:19px}
+.repo summary{color:var(--green)}.repo summary code{display:inline-block;min-width:166px}
+.repo summary span{color:var(--muted);font-size:13px;font-weight:400}.repo details>div{margin:14px 0}
+.repo .outcome{background:var(--ink);color:var(--white)}.repo .outcome p,.repo .outcome a{color:var(--mint)}
+.repo .outcome .eyebrow{margin-top:0}.repo .outcome strong{font:normal 48px/1.2 Georgia,serif}
+.repo .story h2{font:normal 32px/1.2 Georgia,serif;margin-top:10px}.repo .history ul{list-style:none;padding:0}
+.repo .history li{font-size:14px;margin-bottom:16px}.repo .history code{background:var(--mint);padding:2px 5px;border-radius:4px}
+.repo .history small{color:var(--muted)}
+@media(max-width:970px){.repo-layout{grid-template-columns:minmax(0,1fr)}.repo .clone pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+@media(max-width:680px){.repo summary span{display:block;margin:4px 0 0 18px}.repo .clone pre{font-size:12px}.repo .actions{gap:13px}.repo .history{margin-bottom:0}}

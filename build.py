@@ -1,11 +1,12 @@
 """Build a static replay desk, run the checks and package only public files."""
 from pathlib import Path
 from importlib.metadata import version
-from datetime import datetime, timezone
+from hashlib import sha256
 from copy import deepcopy
 import zipfile
 import json
-import html
+from urllib.request import urlopen
+from source_page import render_source
 import tempfile
 import subprocess as sp
 import shutil
@@ -16,6 +17,25 @@ from verify import smoke, evaluate
 
 def run(*args,cwd):
     return sp.check_output(args,cwd=cwd,text=True).strip()
+
+
+def start_release(root):
+    """Normal local builds start fresh. Publication may attach the first public commit."""
+    if not Path("include-parent").is_file():
+        run("git","init","-q","-b","main",cwd=root)
+        return "Publish the verified ReplaySafe web edition source snapshot"
+    parent = "225548e3f8c19d71ce8abbfa1513ef25f371d267"
+    digest = "f96699253aac4b64f96d7b25b51c29531a710650298eebdcfea198dd90372a68"
+    with urlopen("https://replaysafe-winter.vercel.app/ReplaySafe.bundle",timeout=20) as request:
+        archive = request.read(128000)
+    if sha256(archive).hexdigest() != digest:
+        raise RuntimeError("Previous release differs from the expected archive")
+    with tempfile.TemporaryDirectory() as temp:
+        bundle = Path(temp)/"parent.bundle"
+        bundle.write_bytes(archive)
+        run("git","clone","-q","--no-checkout",str(bundle),str(root),cwd=Path(temp))
+    assert run("git","rev-parse","HEAD",cwd=root) == parent
+    return "Add a browsable Git repository, local reproduction steps and writeup"
 
 
 def build():
@@ -53,20 +73,22 @@ def build():
     for f in ("index.html","style.css","app.js"):
         shutil.copyfile(f,public/f)
     files = ["app.js","index.html","style.css","replaysafe.py","verify.py","demo.py","build.py",
-             "requirements.txt","README.md","LICENSE","run-build.py","vercel.json"]
+             "requirements.txt","README.md","LICENSE","run-build.py","vercel.json","SUBMISSION.md","source_page.py"]
     for f in files:
         assert Path(f).is_file() and not Path(f).is_symlink()
     src = public/"source"
     src.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
+        message = start_release(root)
         for f in files:
             shutil.copyfile(f,root/f)
             (src/(f+".txt")).write_text(Path(f).read_text())
-        run("git","init","-q","-b","main",cwd=root)
         run("git","add","--",*files,cwd=root)
         run("git","-c","user.name=Codex","-c","user.email=codex@local.invalid","commit","-q",
-            "-m","Publish the verified ReplaySafe web edition source snapshot",cwd=root)
+            "-m",message,cwd=root)
+        assert set(run("git","ls-files",cwd=root).splitlines()) == set(files)
+        history = run("git","log","-4","--format=%H|%s|%cI",cwd=root)
         head = run("git","rev-parse","HEAD",cwd=root)
         stamp = run("git","show","-s","--format=%cI","HEAD",cwd=root)
         run("git","bundle","create",str((public/"ReplaySafe.bundle").resolve()),"main","HEAD",cwd=root)
@@ -91,8 +113,9 @@ def build():
             assert run("git","rev-parse","HEAD",cwd=Path(test)/"check") == head
         with zipfile.ZipFile(public/"ReplaySafe.zip") as z:
             assert z.testzip() is None
-    entries="".join('<li><a href="/source/'+f+'.txt">'+f+'</a></li>' for f in files)
-    (src/"index.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReplaySafe · Public source</title><link rel="stylesheet" href="/style.css"><main class="source"><a href="/">← ReplaySafe</a><h1>Public source</h1><p>Read-only Git repository · Web edition · MIT</p><p>Release commit <code>'+head+'</code><br>'+stamp+'</p><p>This is a generated release snapshot. The local prototype was first committed on 17 December 2026. Its history is separate.</p><p><a href="/ReplaySafe.bundle" download>Git bundle</a> &nbsp; <a href="/ReplaySafe.zip" download>Download ZIP</a> &nbsp; <a href="/evaluation.json">Measured results</a></p><pre>git clone ./ReplaySafe.bundle ReplaySafe</pre><h2>Files</h2><ul>'+entries+'</ul></main></html>')
+    page = render_source(files,head,stamp,history,score)
+    (src/"index.html").write_text(page)
+    (repo/"index.html").write_text(page)
     (public/"release.json").write_text(json.dumps(dict(commit=head,committed=stamp,files=files,checks=score)))
 
 
